@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perritos Rescatados · La Plata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Variables (sistema de diseño) ============ */
+:root{
+  --color-primario:#E8742A; --color-secundario:#5FA8D3; --color-accion:#C8372D;
+  --color-fondo:#FFF4E8; --color-superficie:#FFFFFF; --color-texto:#2B2118;
+  --color-texto-suave:#6B5F55; --color-borde:#E8D9C8; --color-sobre-color:#2B2118;
+  --fuente-titulo:"Baloo 2","Trebuchet MS",sans-serif; --fuente-cuerpo:"Nunito","Segoe UI",sans-serif;
+  --texto-chico:.875rem; --texto-base:1rem; --texto-grande:1.5rem; --texto-titulo:2.25rem;
+  --texto-display:clamp(2.25rem,7vw,4.25rem);
+  --espacio-xs:.25rem; --espacio-sm:.5rem; --espacio-md:1rem; --espacio-lg:2rem;
+  --espacio-seccion:clamp(3rem,8vw,5rem);
+  --color-hero:#FAEADD;
+  --color-gatito:#F2C14E; --color-joven:#8FD19E; --color-ok:#2E7D4F;
+  --color-blanco:#FFFFFF; --color-claro:#FFF4E8; --color-pie-oscuro:#120E0A;
+  --color-pie-texto:#E8D9C8; --color-sombra:rgba(43,33,24,.12);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --color-primario:#F08A45; --color-secundario:#7DBDE3; --color-accion:#CF3F35;
+    --color-fondo:#1F1812; --color-hero:#1F1812; --color-superficie:#2B2118; --color-texto:#FFF4E8;
+    --color-texto-suave:#CDBFB1; --color-borde:#4A3B2E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --color-primario:#F08A45; --color-secundario:#7DBDE3; --color-accion:#CF3F35;
+  --color-fondo:#1F1812; --color-hero:#1F1812; --color-superficie:#2B2118; --color-texto:#FFF4E8;
+  --color-texto-suave:#CDBFB1; --color-borde:#4A3B2E; color-scheme:dark;
+}
+
+/* ============ Base ============ */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--color-fondo);color:var(--color-texto);font:var(--texto-base)/1.6 var(--fuente-cuerpo);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--color-superficie);z-index:30}
+h1,h2,h3{font-family:var(--fuente-titulo);line-height:1.1;margin:0}
+p{margin:0 0 var(--espacio-md);max-width:62ch}
+/* Estructura macro: las secciones de la página se disponen con Grid */
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+a{color:inherit}
+img{max-width:100%}
+[hidden]{display:none!important}
+.solo-lectores{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--color-secundario);outline-offset:3px}
+
+/* ============ Grilla: 4 col (celu) / 8 col (iPad) / 12 col (compu) ============ */
+.contenedor{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espacio-md);max-width:1200px;margin-inline:auto;padding-inline:var(--espacio-md)}
+.col-4{grid-column:span 4}
+@media (min-width:640px){
+  .contenedor{grid-template-columns:repeat(8,1fr);padding-inline:var(--espacio-lg)}
+  .col-t8{grid-column:span 8}.col-t6{grid-column:2 / span 6}
+}
+@media (min-width:1024px){
+  .contenedor{grid-template-columns:repeat(12,1fr);gap:var(--espacio-lg)}
+  .col-d3{grid-column:span 3}.col-d4{grid-column:span 4}.col-d5{grid-column:span 5}
+  .col-d6{grid-column:span 6}.col-d7{grid-column:span 7}.col-d8{grid-column:span 8}.col-d12{grid-column:span 12}
+  .col-d6c{grid-column:4 / span 6}
+}
+.seccion{padding-block:var(--espacio-seccion)}
+.titulo-seccion{font-size:clamp(1.75rem,5vw,var(--texto-titulo));grid-column:1/-1;margin-bottom:var(--espacio-sm)}
+
+/* ============ Átomos ============ */
+.boton{display:inline-flex;align-items:center;justify-content:center;font:700 var(--texto-base)/1 var(--fuente-cuerpo);padding:.9rem 1.4rem;min-height:2.9rem;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s,background .15s,color .15s}
+.boton--accion{background:var(--color-accion);color:var(--color-blanco)}
+.boton--secundario{border-color:var(--color-primario);background:transparent;color:var(--color-texto)}
+@media (hover:hover){
+  .boton--accion:hover{filter:brightness(1.12);transform:translateY(-2px)}
+  .boton--secundario:hover{background:var(--color-primario);color:var(--color-sobre-color);transform:translateY(-2px)}
+}
+.boton:active{transform:scale(.97)}
+.boton:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
+.boton--ok{background:var(--color-ok)!important;color:var(--color-blanco)!important}
+.etiqueta{display:inline-block;align-self:flex-start;font-size:var(--texto-chico);font-weight:700;padding:var(--espacio-xs) var(--espacio-sm);border-radius:8px;color:var(--color-sobre-color)}
+.etiqueta--cachorro{background:var(--color-secundario)}
+.etiqueta--gatito{background:var(--color-gatito)}
+.etiqueta--adulto{background:var(--color-primario)}
+.etiqueta--joven{background:var(--color-joven)}
+.imagen--animal{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:14px;display:grid;place-items:center;font-size:4rem}
+.imagen--animal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .tarjeta-animal:hover .imagen--animal img,
+  .tarjeta-animal:focus-within .imagen--animal img{transform:scale(1.12)}
+}
+
+/* Logo con foto de perfil de Instagram (si no encuentra la imagen, queda la huellita) */
+.logo{font:800 clamp(1.05rem,4.6vw,1.4rem)/1 var(--fuente-titulo);text-decoration:none;display:flex;align-items:center;gap:var(--espacio-sm);min-width:0}
+.logo__foto{position:relative;flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--color-primario);font-size:1.2rem;overflow:hidden;border:2px solid var(--color-primario)}
+.logo__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Filtros */
+.filtros{display:flex;flex-wrap:wrap;gap:var(--espacio-sm)}
+.filtro{font:700 var(--texto-chico)/1 var(--fuente-cuerpo);padding:.7rem 1.1rem;border-radius:999px;border:2px solid var(--color-borde);background:var(--color-superficie);color:var(--color-texto);cursor:pointer;transition:background .15s,border-color .15s}
+.filtro[aria-pressed="true"]{background:var(--color-primario);border-color:var(--color-primario);color:var(--color-sobre-color)}
+
+/* ============ Encabezado (hamburguesa en celu y iPad vertical) ============ */
+.encabezado{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--color-superficie);border-bottom:1px solid var(--color-borde);transition:box-shadow .2s}
+.encabezado.con-sombra{box-shadow:0 4px 18px var(--color-sombra)}
+.encabezado__barra{display:flex;align-items:center;gap:var(--espacio-sm);max-width:1200px;margin-inline:auto;padding:var(--espacio-sm) var(--espacio-md)}
+.nav{flex:1}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;list-style:none;margin:0;padding:var(--espacio-sm) var(--espacio-md) var(--espacio-md);background:var(--color-superficie);border-bottom:1px solid var(--color-borde)}
+.menu.abierto{display:flex}
+.menu__item{display:block;padding:.85rem var(--espacio-sm);text-decoration:none;font-weight:700;border-radius:10px}
+.menu__item:hover{color:var(--color-accion)}
+.encabezado__acciones{display:flex;align-items:center;gap:var(--espacio-sm)}
+.encabezado__donar{display:none}
+.icono-boton{width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--color-borde);background:var(--color-superficie);color:var(--color-texto);font-size:1.1rem;cursor:pointer;display:grid;place-items:center;padding:0}
+.hamburguesa span{display:block;width:1.2rem;height:2px;background:currentColor;border-radius:2px;transition:transform .2s,opacity .2s}
+.hamburguesa{flex-direction:column;gap:5px}
+.hamburguesa[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburguesa[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburguesa[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (min-width:640px){.encabezado__donar{display:inline-flex}.menu__donar{display:none}.encabezado__barra{padding-inline:var(--espacio-lg)}}
+@media (min-width:900px){
+  .hamburguesa{display:none}
+  .menu{display:flex;position:static;flex-direction:row;justify-content:center;gap:var(--espacio-md);padding:0;border:0;background:none}
+  .menu__item{padding:.5rem .6rem}
+}
+
+/* ============ Hero ============ */
+.hero{background:var(--color-hero);padding-block:var(--espacio-lg) var(--espacio-seccion)}
+.hero .contenedor{align-items:center;row-gap:var(--espacio-lg)}
+.hero__titulo{font-size:var(--texto-display);font-weight:800;margin-bottom:var(--espacio-md)}
+.hero__bajada{font-size:1.15rem;color:var(--color-texto-suave)}
+.hero__botones{display:flex;flex-wrap:wrap;gap:var(--espacio-md);margin-top:var(--espacio-lg)}
+@media (max-width:479px){.hero__botones .boton{flex:1 1 100%}}
+.hero__visual{position:relative;aspect-ratio:1;max-width:min(440px,100%);width:100%;justify-self:center}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero__forma{position:absolute;display:grid;place-items:center;border:4px solid var(--color-hero)}
+.hero__forma--a{inset:0 12% 14% 0;background:var(--color-primario);border-radius:62% 38% 55% 45%/50% 55% 45% 50%;font-size:clamp(4rem,16vw,7rem)}
+.hero__forma--b{right:0;bottom:6%;width:42%;aspect-ratio:1;background:var(--color-secundario);border-radius:50%;font-size:clamp(2rem,9vw,3.2rem)}
+.hero__forma--c{left:6%;bottom:0;width:26%;aspect-ratio:1;background:var(--color-accion);border-radius:50%;font-size:clamp(1.4rem,5vw,2rem)}
+/* Cuando la imagen carga: se ve entera, sin las formas de reemplazo */
+.hero__visual.tiene-img{aspect-ratio:auto}
+.hero__visual.tiene-img .hero__img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+.hero__visual.tiene-img .hero__forma{display:none}
+
+/* ============ Moléculas ============ */
+.tarjeta-accion{background:var(--color-superficie);border:1px solid var(--color-borde);border-radius:18px;padding:var(--espacio-lg);display:flex;flex-direction:column;gap:var(--espacio-sm)}
+.tarjeta-accion--destacada{border:3px solid var(--color-accion)}
+.tarjeta-accion h3{font-size:var(--texto-grande)}
+.tarjeta-accion p{color:var(--color-texto-suave);flex:1}
+.tarjeta-accion .boton{align-self:flex-start}
+.dato{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.dato__giro{display:grid;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.dato__cara{grid-area:1/1;display:flex;flex-direction:column;gap:var(--espacio-xs);justify-content:center;background:var(--color-superficie);border-left:6px solid var(--color-primario);border-radius:12px;padding:var(--espacio-md) var(--espacio-lg);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dato__dorso{transform:rotateY(180deg);background:var(--color-primario);color:var(--color-sobre-color);border-left-color:var(--color-accion)}
+.dato__dorso strong{font:800 1.25rem/1.15 var(--fuente-titulo)}
+.dato__numero{font:800 var(--texto-titulo)/1 var(--fuente-titulo);display:block;font-variant-numeric:tabular-nums}
+.dato__texto{color:var(--color-texto-suave)}
+.dato__pista{margin-top:var(--espacio-xs);font-size:var(--texto-chico);font-weight:700;color:var(--color-primario)}
+@media (hover:hover){.dato:hover .dato__giro{transform:rotateY(-10deg)}}
+.dato[aria-pressed="true"] .dato__giro{transform:rotateY(180deg)}
+.tarjeta-animal{background:var(--color-superficie);border:1px solid var(--color-borde);border-radius:18px;padding:var(--espacio-md);display:flex;flex-direction:column;gap:var(--espacio-sm)}
+.tarjeta-animal__nombre{font-size:var(--texto-grande)}
+.tarjeta-animal p{color:var(--color-texto-suave);margin:0;flex:1}
+/* Camino interactivo: cómo adoptar o transitar */
+.camino{--nodo:3rem;--zona-perro:2.9rem;position:relative;padding-top:var(--zona-perro);margin-top:var(--espacio-md)}
+.camino__riel{position:absolute;left:12.5%;right:12.5%;top:calc(var(--zona-perro) + var(--nodo)/2 - 3px);height:6px;border-radius:3px;background:var(--color-borde)}
+.camino__avance{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:inherit;background:var(--color-accion);transition:width .7s cubic-bezier(.3,1.1,.5,1)}
+.camino__perro{position:absolute;left:var(--p);bottom:calc(100% + var(--nodo)/2 - 1px);font-size:2rem;line-height:1;z-index:2;transform:translateX(-50%) scaleX(-1);transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+.camino__nodos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espacio-sm)}
+.nodo{display:flex;flex-direction:column;align-items:center;gap:var(--espacio-sm);width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.nodo__num{position:relative;z-index:1;display:grid;place-items:center;width:var(--nodo);height:var(--nodo);border-radius:50%;background:var(--color-superficie);border:3px solid var(--color-borde);font:800 1.3rem/1 var(--fuente-titulo);transition:background .2s,border-color .2s,color .2s,transform .2s}
+.nodo__nombre{font-weight:700;font-size:var(--texto-chico);line-height:1.2}
+.nodo[aria-current="step"] .nodo__num{background:var(--color-primario);border-color:var(--color-primario);color:var(--color-sobre-color);transform:scale(1.12)}
+.nodo.hecho .nodo__num{background:var(--color-accion);border-color:var(--color-accion);color:var(--color-blanco)}
+@media (hover:hover){.nodo:hover .nodo__num{border-color:var(--color-primario)}}
+.camino__panel{display:grid;grid-template-columns:1fr;gap:var(--espacio-md);align-items:center;background:var(--color-superficie);border:1px solid var(--color-borde);border-radius:18px;padding:var(--espacio-lg)}
+.panel__icono{display:grid;place-items:center;width:5rem;height:5rem;border-radius:50%;background:var(--color-primario);font-size:2.5rem}
+.panel__icono.pop{animation:pop .5s ease}
+.panel__paso{margin:0 0 var(--espacio-xs);font-size:var(--texto-chico);font-weight:700;color:var(--color-primario)}
+.panel__cuerpo h3{font-size:var(--texto-grande);margin-bottom:var(--espacio-sm)}
+.panel__cuerpo p{color:var(--color-texto-suave)}
+.panel__cuerpo .panel__paso{color:var(--color-primario)}
+.panel__botones{display:flex;flex-wrap:wrap;gap:var(--espacio-sm);margin-top:var(--espacio-md)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+@media (min-width:640px){.camino__panel{grid-template-columns:auto 1fr;gap:var(--espacio-lg)}.nodo__nombre{font-size:var(--texto-base)}}
+.item-gasto{display:flex;justify-content:space-between;gap:var(--espacio-md);padding-block:var(--espacio-md);border-bottom:1px solid var(--color-borde)}
+.item-gasto__monto{font-weight:700;text-align:right;white-space:nowrap}
+.item-gasto small{display:block;font-size:var(--texto-chico);font-weight:400;color:var(--color-texto-suave)}
+.bloque-donacion{background:var(--color-superficie);border:3px solid var(--color-accion);border-radius:18px;padding:var(--espacio-lg);align-self:start}
+.bloque-donacion__alias{font:800 clamp(1.1rem,5vw,1.4rem)/1.2 var(--fuente-titulo);background:var(--color-fondo);border-radius:10px;padding:var(--espacio-sm) var(--espacio-md);margin-block:var(--espacio-md);word-break:break-all}
+
+/* Cierre: adopción responsable */
+.cierre__bloque{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;background:var(--color-primario);color:var(--color-sobre-color);border-radius:24px;padding:clamp(1.5rem,6vw,3.5rem)}
+.cierre__bloque::after{content:"🐾";position:absolute;right:1rem;bottom:-1.5rem;font-size:clamp(6rem,22vw,11rem);line-height:1;opacity:.18;transform:rotate(-15deg);pointer-events:none}
+.cierre__sello{background:var(--color-accion);color:var(--color-blanco);font-size:var(--texto-chico);font-weight:800;padding:.4rem .9rem;border-radius:999px;margin-bottom:var(--espacio-md)}
+.cierre__frase{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:800;max-width:18ch;margin-bottom:var(--espacio-md)}
+.cierre__bloque p{max-width:52ch;font-size:1.1rem}
+.cierre__botones{position:relative;z-index:1;margin-top:var(--espacio-sm)}
+.cierre .boton{background:var(--color-sobre-color);color:var(--color-claro)}
+@media (hover:hover){.cierre .boton:hover{transform:translateY(-2px);filter:brightness(1.25)}}
+
+/* ============ Organismos ============ */
+.quienes-somos{background:var(--color-superficie);border-block:1px solid var(--color-borde)}
+.quienes-somos__datos{display:grid;gap:var(--espacio-md);align-content:start}
+.transparencia{background:var(--color-superficie);border-block:1px solid var(--color-borde)}
+.pie{background:var(--color-texto);color:var(--color-fondo);padding-block:var(--espacio-lg)}
+.pie p{color:var(--color-pie-texto)}
+.pie__enlaces{display:flex;gap:var(--espacio-md);flex-wrap:wrap;list-style:none;margin:0;padding:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pie{background:var(--color-pie-oscuro);color:var(--color-claro)}}
+:root[data-theme="dark"] .pie{background:var(--color-pie-oscuro);color:var(--color-claro)}
+
+/* ============ Calculadora de impacto ============ */
+.caja{background:var(--color-superficie);border:1px solid var(--color-borde);border-radius:18px;padding:var(--espacio-lg);display:flex;flex-direction:column;gap:var(--espacio-md)}
+.impacto__monto{font:800 clamp(2.5rem,9vw,3.75rem)/1 var(--fuente-titulo);color:var(--color-primario);font-variant-numeric:tabular-nums}
+.impacto__rango{-webkit-appearance:none;appearance:none;width:100%;height:1.75rem;margin:var(--espacio-sm) 0;background:transparent;cursor:pointer;--pct:0%}
+.impacto__rango::-webkit-slider-runnable-track{height:.75rem;border-radius:999px;background:linear-gradient(to right,var(--color-accion) var(--pct),var(--color-borde) var(--pct))}
+.impacto__rango::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:1.75rem;height:1.75rem;margin-top:-.5rem;border-radius:50%;background:var(--color-accion);border:3px solid var(--color-blanco);box-shadow:0 2px 6px var(--color-sombra)}
+.impacto__rango::-moz-range-track{height:.75rem;border-radius:999px;background:var(--color-borde)}
+.impacto__rango::-moz-range-progress{height:.75rem;border-radius:999px;background:var(--color-accion)}
+.impacto__rango::-moz-range-thumb{box-sizing:border-box;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--color-accion);border:3px solid var(--color-blanco);box-shadow:0 2px 6px var(--color-sombra)}
+.barra{height:10px;border-radius:5px;background:var(--color-borde);overflow:hidden;margin-top:var(--espacio-sm)}
+.barra__relleno{display:block;height:100%;width:var(--w,0%);background:var(--color-accion);border-radius:inherit;transition:width .4s}
+
+/* ============ Test: qué mascota va con vos ============ */
+.match__progreso{margin:0;font-size:var(--texto-chico);font-weight:700;color:var(--color-primario)}
+.match__pregunta{font-size:var(--texto-grande)}
+.match__opciones{display:grid;gap:var(--espacio-sm)}
+.opcion{text-align:left;font:700 var(--texto-base)/1.3 var(--fuente-cuerpo);padding:1rem 1.2rem;min-height:3rem;border-radius:14px;border:2px solid var(--color-borde);background:var(--color-superficie);color:var(--color-texto);cursor:pointer;transition:border-color .15s,background .15s}
+.opcion[aria-pressed="true"]{border-color:var(--color-primario);background:var(--color-fondo)}
+@media (hover:hover){.opcion:hover{border-color:var(--color-primario)}}
+.match__acciones{display:flex;flex-wrap:wrap;gap:var(--espacio-sm)}
+.match__resultados{display:grid;gap:var(--espacio-md);grid-template-columns:1fr}
+@media (min-width:640px){.match__resultados{grid-template-columns:repeat(2,1fr)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* ============ Preguntas frecuentes ============ */
+.faq{display:grid;gap:var(--espacio-sm)}
+.faq details{background:var(--color-superficie);border:1px solid var(--color-borde);border-radius:14px;padding:0 var(--espacio-lg)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--espacio-md);padding:var(--espacio-md) 0;font:700 1.1rem/1.3 var(--fuente-cuerpo)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--color-primario);color:var(--color-sobre-color);font:800 1.3rem/1 var(--fuente-titulo)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0;padding-bottom:var(--espacio-md);color:var(--color-texto-suave)}
+@media (hover:hover){.faq summary:hover{color:var(--color-accion)}}
+
+
+/* ============ Container queries: las tarjetas se adaptan a su propio ancho ============ */
+.tarjeta-animal{
+  container: tarjeta / inline-size;   /* nombre del contenedor / tipo */
+}
+
+/* Tarjeta angosta (por ejemplo en celu): título más chico y botón a lo ancho */
+@container tarjeta (max-width: 320px){
+  .tarjeta-animal__nombre{font-size:1.25rem}
+  .tarjeta-animal .boton{width:100%}
+  .etiqueta{font-size:.8rem}
+}
+
+/* Tarjeta ancha (por ejemplo en compu): foto más panorámica y texto un poco más grande */
+@container tarjeta (min-width: 321px){
+  .imagen--animal{aspect-ratio:16/10}
+  .tarjeta-animal p{font-size:1.05rem}
+}
+@media (min-width:1024px){.col-d8c{grid-column:3 / span 8}}
+</style>
+</head>
+<body>
+
+<header class="encabezado" id="encabezado">
+  <div class="encabezado__barra">
+    <a class="logo" href="#inicio">
+      <span class="logo__foto">🐾<img src="fotos/logo.png" alt="" width="44" height="44" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/logo.png'}else{this.remove()}"></span>
+      <span>Perritos Rescatados</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a class="menu__item" href="#adoptar">Adoptar</a></li>
+        <li><a class="menu__item" href="#transitar">Transitar</a></li>
+        <li class="menu__donar"><a class="menu__item" href="#donar">Donar</a></li>
+        <li><a class="menu__item" href="#quienes-somos">Quiénes somos</a></li>
+      </ul>
+    </nav>
+    <div class="encabezado__acciones">
+      <a class="boton boton--accion encabezado__donar" href="#donar">Donar</a>
+      <button class="icono-boton" id="tema" type="button" aria-label="Cambiar tema">🌙</button>
+      <button class="icono-boton hamburguesa" id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="contenedor">
+      <div class="col-4 col-t8 col-d7">
+        <h1 class="hero__titulo">Más de 1000 rescatados. Falta tu hogar.</h1>
+        <p class="hero__bajada">Somos un grupo de rescate de La Plata y alrededores. No tenemos refugio: cada perro y gato vive en un hogar de tránsito hasta encontrar su familia.</p>
+        <div class="hero__botones">
+          <a class="boton boton--accion" href="#adoptar">Quiero adoptar</a>
+          <a class="boton boton--secundario" href="#transitar">Quiero transitar</a>
+        </div>
+      </div>
+      <div class="col-4 col-t8 col-d5">
+        <div class="hero__visual" role="img" aria-label="Ilustración de perros y un gato">
+          <img class="hero__img" src="fotos/logo.png" alt="" data-alt="fotos/animales/logo.png,fotos/hero.png,fotos/hero.jpg,fotos/animales/hero.png" onload="this.parentNode.classList.add('tiene-img')" onerror="var a=(this.dataset.alt||'').split(',').filter(Boolean);if(a.length){this.dataset.alt=a.slice(1).join(',');this.src=a[0]}else{this.remove()}">
+          <div class="hero__forma hero__forma--a">🐕</div>
+          <div class="hero__forma hero__forma--b">🐈</div>
+          <div class="hero__forma hero__forma--c">🐾</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acciones seccion" style="padding-top:0">
+    <div class="contenedor">
+      <h2 class="solo-lectores">Cómo podés ayudar</h2>
+      <article class="tarjeta-accion tarjeta-accion--destacada col-4 col-d4">
+        <h3>Adoptá</h3>
+        <p>Conocé a los animales que buscan familia y empezá el proceso de adopción.</p>
+        <a class="boton boton--accion" href="#adoptar">Ver animales</a>
+      </article>
+      <article class="tarjeta-accion col-4 col-d4">
+        <h3>Transitá</h3>
+        <p>Dale hogar a un animal por un tiempo. Es la forma de que podamos rescatar más.</p>
+        <a class="boton boton--secundario" href="#postulacion">Postularme</a>
+      </article>
+      <article class="tarjeta-accion col-4 col-t8 col-d4">
+        <h3>Donás</h3>
+        <p>Tu aporte cubre atención veterinaria, alimento y traslados.</p>
+        <a class="boton boton--secundario" href="#donar">Cómo donar</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="quienes-somos seccion" id="quienes-somos">
+    <div class="contenedor">
+      <div class="col-4 col-t8 col-d6">
+        <h2 class="titulo-seccion" style="margin-bottom:var(--espacio-md)">Quiénes somos</h2>
+        <p>Rescatamos perros y gatos en situación de calle o abandono en La Plata y alrededores. Los atendemos, los cuidamos en hogares de tránsito y buscamos familias adoptantes.</p>
+        <p>Nos sostenemos con donaciones y con la ayuda de nuestra comunidad de voluntarios y transitorios.</p>
+      </div>
+      <div class="quienes-somos__datos col-4 col-t8 col-d6">
+        <button class="dato" type="button" aria-pressed="false">
+          <span class="dato__giro">
+            <span class="dato__cara dato__frente">
+              <span class="dato__numero" data-contar="1000" data-prefijo="+">+1000</span>
+              <span class="dato__texto">perros y gatos rescatados</span>
+              <span class="dato__pista">🐾 Tocá para ver más</span>
+            </span>
+            <span class="dato__cara dato__dorso">
+              <strong>Cada uno tuvo su segunda oportunidad.</strong>
+              <span>Los atendemos, los cuidamos en un hogar de tránsito y buscamos su familia.</span>
+            </span>
+          </span>
+        </button>
+        <button class="dato" type="button" aria-pressed="false">
+          <span class="dato__giro">
+            <span class="dato__cara dato__frente">
+              <span class="dato__numero">0 refugios</span>
+              <span class="dato__texto">todo funciona con hogares de tránsito</span>
+              <span class="dato__pista">🐾 Tocá para ver más</span>
+            </span>
+            <span class="dato__cara dato__dorso">
+              <strong>Cada casa es un refugio.</strong>
+              <span>Cada perro y gato vive con una familia de tránsito hasta que encuentra su hogar definitivo.</span>
+            </span>
+          </span>
+        </button>
+        <button class="dato" type="button" aria-pressed="false">
+          <span class="dato__giro">
+            <span class="dato__cara dato__frente">
+              <span class="dato__numero" data-contar="38.2" data-decimales="1" data-sufijo=" mil">38,2 mil</span>
+              <span class="dato__texto">personas nos siguen en Instagram</span>
+              <span class="dato__pista">🐾 Tocá para ver más</span>
+            </span>
+            <span class="dato__cara dato__dorso">
+              <strong>Esa comunidad hace todo posible.</strong>
+              <span>En @perritosrescatados mostramos a los animales que buscan familia.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="adoptar">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Animales en adopción</h2>
+      <p class="col-4 col-t8 col-d12" style="color:var(--color-texto-suave)">Ejemplos de cómo se verá cada tarjeta. Los animales reales se cargan desde las historias del grupo.</p>
+      <div class="filtros col-4 col-t8 col-d12" role="group" aria-label="Filtrar animales">
+        <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" type="button" data-filtro="perro" aria-pressed="false">Perros</button>
+        <button class="filtro" type="button" data-filtro="gato" aria-pressed="false">Gatos</button>
+      </div>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="perro">
+        <div class="imagen--animal" style="background:var(--color-secundario)">🐶<img src="fotos/toto.jpg" alt="Foto de Toto" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/toto.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--cachorro">Cachorro</span>
+        <h3 class="tarjeta-animal__nombre">Toto</h3>
+        <p>3 meses, juguetón y sociable. Convive bien con otros perros.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Toto">Quiero conocerlo</a>
+      </article>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="perro">
+        <div class="imagen--animal" style="background:var(--color-accion)">🐕<img src="fotos/bruno.jpg" alt="Foto de Bruno" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/bruno.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--joven">Joven</span>
+        <h3 class="tarjeta-animal__nombre">Bruno</h3>
+        <p>1 año, enérgico y fiel. Ideal para una familia que salga a caminar.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Bruno">Quiero conocerlo</a>
+      </article>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="perro">
+        <div class="imagen--animal" style="background:var(--color-primario)">🐕<img src="fotos/mora.jpg" alt="Foto de Mora" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/mora.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--adulto">Adulto</span>
+        <h3 class="tarjeta-animal__nombre">Mora</h3>
+        <p>3 años, buena con chicos. Camina bien con correa.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Mora">Quiero conocerla</a>
+      </article>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="gato">
+        <div class="imagen--animal" style="background:var(--color-gatito)">🐱<img src="fotos/luna.jpg" alt="Foto de Luna" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/luna.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--gatito">Gatito</span>
+        <h3 class="tarjeta-animal__nombre">Luna</h3>
+        <p>4 meses, tranquila y cariñosa. Ya come sola y usa el arenero.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Luna">Quiero conocerla</a>
+      </article>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="gato">
+        <div class="imagen--animal" style="background:var(--color-primario)">😺<img src="fotos/nala.jpg" alt="Foto de Nala" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/nala.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--gatito">Gatita</span>
+        <h3 class="tarjeta-animal__nombre">Nala</h3>
+        <p>6 meses, juguetona y veloz. Le encantan las cajas de cartón.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Nala">Quiero conocerla</a>
+      </article>
+      <article class="tarjeta-animal col-4 col-d4" data-tipo="gato">
+        <div class="imagen--animal" style="background:var(--color-secundario)">🐈<img src="fotos/simon.jpg" alt="Foto de Simón" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='fotos/simon.jpg'}else{this.remove()}"></div>
+        <span class="etiqueta etiqueta--adulto">Adulto</span>
+        <h3 class="tarjeta-animal__nombre">Simón</h3>
+        <p>2 años, curioso y mimoso. Se lleva bien con otros gatos.</p>
+        <a class="boton boton--secundario" href="#postulacion" data-animal="Simón">Quiero conocerlo</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- NUEVO: test ¿Qué mascota va con vos? -->
+  <section class="seccion" id="match" style="padding-top:0">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">¿Qué mascota va con vos?</h2>
+      <p class="col-4 col-t8 col-d12" style="color:var(--color-texto-suave)">Respondé 4 preguntas y te mostramos a los animales que mejor encajan con tu casa y tu rutina.</p>
+      <div class="caja col-4 col-t8 col-d12" id="match-caja" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="seccion pasos" id="transitar" style="padding-top:0">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Cómo adoptar o transitar</h2>
+      <p class="col-4 col-t8 col-d12" style="color:var(--color-texto-suave)">Tocá cada paso y mirá cómo el camino lleva a casa.</p>
+      <div class="camino col-4 col-t8 col-d12" id="camino" style="--p:0%">
+        <div class="camino__riel" aria-hidden="true"><span class="camino__avance"></span><span class="camino__perro">🐕</span></div>
+        <ol class="camino__nodos">
+          <li><button class="nodo" type="button" data-i="0"><span class="nodo__num">1</span><span class="nodo__nombre">Escribinos</span></button></li>
+          <li><button class="nodo" type="button" data-i="1"><span class="nodo__num">2</span><span class="nodo__nombre">Charlamos</span></button></li>
+          <li><button class="nodo" type="button" data-i="2"><span class="nodo__num">3</span><span class="nodo__nombre">Se conocen</span></button></li>
+          <li><button class="nodo" type="button" data-i="3"><span class="nodo__num">4</span><span class="nodo__nombre">Se va a casa</span></button></li>
+        </ol>
+      </div>
+      <div class="camino__panel col-4 col-t8 col-d12">
+        <span class="panel__icono" id="panel-icono" aria-hidden="true">✉️</span>
+        <div class="panel__cuerpo" aria-live="polite">
+          <p class="panel__paso" id="panel-paso">Paso 1 de 4</p>
+          <h3 id="panel-titulo">Escribinos</h3>
+          <p id="panel-texto">Contanos quién sos y qué animal te interesa. Nos escribís por mensaje en Instagram.</p>
+          <div class="panel__botones">
+            <button class="boton boton--secundario" id="anterior" type="button" disabled>Anterior</button>
+            <button class="boton boton--accion" id="siguiente" type="button">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="transparencia seccion" id="donar">
+    <div class="contenedor">
+      <div class="col-4 col-t8 col-d8">
+        <h2 class="titulo-seccion" style="margin-bottom:var(--espacio-md)">En qué usamos tu donación</h2>
+        <p style="color:var(--color-texto-suave)">Esto es lo que gastamos para cuidar a los animales. Son montos aproximados, y cada aporte, grande o chico, ayuda a cubrirlos.</p>
+        <div class="item-gasto"><span>Atención veterinaria<small>Consultas, vacunas y tratamientos.</small></span><span class="item-gasto__monto">más de $300.000<small>por mes</small></span></div>
+        <div class="item-gasto"><span>Alimento<small>Para los animales que están en tránsito.</small></span><span class="item-gasto__monto">más de $500.000<small>por mes</small></span></div>
+        <div class="item-gasto"><span>Mantener a un perro mediano<small>Alimento, veterinario e higiene de un solo perro.</small></span><span class="item-gasto__monto">más de $150.000<small>por mes</small></span></div>
+        <div class="item-gasto"><span>Deudas veterinarias pendientes<small>Lo que todavía debemos en las veterinarias.</small></span><span class="item-gasto__monto">más de $4.500.000<small>acumulado</small></span></div>
+      </div>
+      <aside class="bloque-donacion col-4 col-t8 col-d4">
+        <h3>Donaciones por alias</h3>
+        <div class="bloque-donacion__alias" id="alias">Perritosrescatados01</div>
+        <button class="boton boton--accion" id="copiar" type="button" aria-live="polite">Copiar alias</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- NUEVO: calculadora de impacto -->
+  <section class="seccion" id="impacto">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">¿Cuánto ayuda tu donación?</h2>
+      <p class="col-4 col-t8 col-d12" style="color:var(--color-texto-suave)">Elegí un monto y mirá a qué equivale. Son cálculos aproximados, hechos con los gastos de arriba.</p>
+      <div class="caja col-4 col-t8 col-d8">
+        <div class="filtros" role="group" aria-label="Montos sugeridos">
+          <button class="filtro" type="button" data-monto="10000" aria-pressed="false">$10.000</button>
+          <button class="filtro" type="button" data-monto="20000" aria-pressed="false">$20.000</button>
+          <button class="filtro" type="button" data-monto="50000" aria-pressed="false">$50.000</button>
+          <button class="filtro" type="button" data-monto="100000" aria-pressed="false">$100.000</button>
+        </div>
+        <div>
+          <label for="imp-rango" style="font-weight:700">O elegí otro monto</label>
+          <input class="impacto__rango" id="imp-rango" type="range" min="5000" max="200000" step="1000" value="20000">
+        </div>
+        <div class="impacto__monto" id="imp-monto" aria-live="polite">$20.000</div>
+        <div>
+          <div class="item-gasto"><span>Cuidado de un perro mediano<small>Alimento, veterinario e higiene.</small></span><span class="item-gasto__monto" id="imp-dias">4 días</span></div>
+          <div class="item-gasto"><span>Alimento mensual del grupo<small>Parte del alimento de un mes.</small></span><span class="item-gasto__monto" id="imp-comida">4,0 %</span></div>
+          <div class="item-gasto" style="flex-direction:column;border-bottom:0">
+            <span style="display:flex;justify-content:space-between;gap:var(--espacio-md)"><span>Deudas veterinarias<small>Parte de lo que todavía debemos.</small></span><span class="item-gasto__monto" id="imp-deuda">0,4 %</span></span>
+            <span class="barra" aria-hidden="true"><span class="barra__relleno" id="imp-barra"></span></span>
+          </div>
+        </div>
+        <a class="boton boton--accion" href="#donar" style="align-self:flex-start">Ver el alias para donar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Preguntas frecuentes</h2>
+      <div class="faq col-4 col-t8 col-d8c">
+        <details name="faq">
+          <summary>¿Cómo hago para adoptar?</summary>
+          <p>Es un camino de cuatro pasos: nos escribís por Instagram, charlamos sobre tu casa y tu rutina, coordinamos un encuentro con el animal y, si todo va bien, se va a casa con vos. Firmamos un compromiso y te acompañamos después.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Qué es un hogar de tránsito?</summary>
+          <p>Es una casa que aloja a un animal por un tiempo, hasta que encuentra su familia definitiva. No tenemos refugio: cada perro y gato vive en un hogar de tránsito, y por eso cada persona que transita nos permite rescatar a uno más.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Puedo transitar si nunca tuve un animal?</summary>
+          <p>Sí. Contanos cómo es tu casa y tu rutina y vemos juntos qué animal puede ser el indicado. El alimento y la atención veterinaria de los animales en tránsito los cubre el grupo.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Qué pasa si el animal no se adapta?</summary>
+          <p>Escribinos y lo charlamos. Te acompañamos durante la adaptación y, si de verdad no funciona, lo importante es que el animal no vuelva a la calle: lo resolvemos juntos.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Venden animales?</summary>
+          <p>No. Los animales no se compran: se adoptan. Ningún perro ni gato es un producto.</p>
+        </details>
+        <details name="faq">
+          <summary>¿Cómo puedo ayudar si no puedo adoptar?</summary>
+          <p>Podés transitar, donar por alias (cualquier monto suma) o compartir las publicaciones de @perritosrescatados para que más gente conozca a los animales.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="postulacion">
+    <div class="contenedor">
+      <div class="tarjeta-accion col-4 col-t6 col-d6c" style="gap:var(--espacio-md)">
+        <h2 id="post-titulo" style="font-size:var(--texto-grande)">Escribinos para adoptar o transitar</h2>
+        <p id="post-texto" style="color:var(--color-texto-suave);margin:0">Te respondemos por mensaje en Instagram.</p>
+        <a class="boton boton--accion" href="https://www.instagram.com/perritosrescatados/" target="_blank" rel="noopener">Ir al Instagram del grupo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre seccion" style="padding-top:0">
+    <div class="contenedor">
+      <div class="cierre__bloque col-4 col-t8 col-d12">
+        <span class="cierre__sello">No a la venta de animales</span>
+        <h2 class="cierre__frase">Los animales no se compran: se adoptan.</h2>
+        <p>Ningún perro ni gato es un producto. Cada uno es una vida que merece un hogar, cariño y cuidados. Cuando adoptás, le das una segunda oportunidad a quien no la tuvo.</p>
+        <div class="cierre__botones">
+          <a class="boton" href="#adoptar">Quiero adoptar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="col-4 col-d4">
+      <a class="logo" href="#inicio"><span class="logo__foto">🐾<img src="fotos/logo.png" alt="" width="44" height="44" onerror="this.remove()"></span><span>Perritos Rescatados</span></a>
+      <p style="margin-top:var(--espacio-md)">Grupo de rescate animal de La Plata y alrededores.</p>
+    </div>
+    <div class="col-4 col-d4">
+      <ul class="pie__enlaces"><li><a href="#adoptar">Adoptar</a></li><li><a href="#transitar">Transitar</a></li><li><a href="#donar">Donar</a></li></ul>
+    </div>
+    <div class="col-4 col-t8 col-d4">
+      <p>Seguinos en <a href="https://www.instagram.com/perritosrescatados/" target="_blank" rel="noopener">@perritosrescatados</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Sombra del encabezado al hacer scroll */
+  var enc = d.getElementById('encabezado');
+  function sombra() { enc.classList.toggle('con-sombra', window.scrollY > 8); }
+  window.addEventListener('scroll', sombra, { passive: true }); sombra();
+
+  /* Menú hamburguesa (celu e iPad vertical) */
+  var burger = d.getElementById('hamburguesa'), menu = d.getElementById('menu');
+  function cerrar() {
+    menu.classList.remove('abierto');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+  }
+  burger.addEventListener('click', function () {
+    var abierto = menu.classList.toggle('abierto');
+    burger.setAttribute('aria-expanded', abierto);
+    burger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(); });
+  d.addEventListener('click', function (e) { if (!e.target.closest('.encabezado')) cerrar(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900) cerrar(); });
+
+  /* Tema claro / oscuro */
+  var tema = d.getElementById('tema'), oscuroSO = window.matchMedia('(prefers-color-scheme: dark)');
+  function esOscuro() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : oscuroSO.matches; }
+  function pintarTema() {
+    tema.textContent = esOscuro() ? '☀️' : '🌙';
+    tema.setAttribute('aria-label', esOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+  }
+  tema.addEventListener('click', function () {
+    root.setAttribute('data-theme', esOscuro() ? 'light' : 'dark'); pintarTema();
+  });
+  pintarTema();
+
+  /* Copiar alias */
+  var btn = d.getElementById('copiar'), alias = d.getElementById('alias');
+  function copiado() {
+    btn.textContent = '¡Alias copiado!'; btn.classList.add('boton--ok');
+    setTimeout(function () { btn.textContent = 'Copiar alias'; btn.classList.remove('boton--ok'); }, 2200);
+  }
+  function copiarViejo() {
+    var r = d.createRange(); r.selectNodeContents(alias);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { d.execCommand('copy') ? copiado() : (btn.textContent = 'Copialo a mano'); }
+    catch (e) { btn.textContent = 'Copialo a mano'; }
+  }
+  btn.addEventListener('click', function () {
+    var texto = alias.textContent.trim();
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(copiado, copiarViejo);
+    } else { copiarViejo(); }
+  });
+
+  /* Filtro de animales */
+  var filtros = d.querySelectorAll('.filtro[data-filtro]'), tarjetas = d.querySelectorAll('.tarjeta-animal[data-tipo]');
+  filtros.forEach(function (f) {
+    f.addEventListener('click', function () {
+      var tipo = f.getAttribute('data-filtro');
+      filtros.forEach(function (o) { o.setAttribute('aria-pressed', o === f ? 'true' : 'false'); });
+      tarjetas.forEach(function (t) { t.hidden = !(tipo === 'todos' || t.getAttribute('data-tipo') === tipo); });
+    });
+  });
+
+  /* "Quiero conocerlo" lleva el nombre del animal al formulario de contacto */
+  var titulo = d.getElementById('post-titulo'), texto = d.getElementById('post-texto');
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#postulacion"]');
+    if (!a) return;
+    var animal = a.getAttribute('data-animal');
+    titulo.textContent = animal ? 'Escribinos para conocer a ' + animal : 'Escribinos para adoptar o transitar';
+    texto.textContent = animal ? 'Mencioná el nombre de ' + animal + ' en tu mensaje de Instagram y te respondemos.' : 'Te respondemos por mensaje en Instagram.';
+  });
+
+  /* Tarjetas de datos: se dan vuelta al tocarlas (también con teclado) */
+  d.querySelectorAll('.dato').forEach(function (t) {
+    t.addEventListener('click', function () {
+      t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  /* Camino: cómo adoptar o transitar */
+  var pasosInfo = [
+    { t: 'Escribinos', i: '✉️', x: 'Contanos quién sos y qué animal te interesa. Nos escribís por mensaje en Instagram.' },
+    { t: 'Charlamos', i: '💬', x: 'Hablamos sobre tu casa, tu rutina y tus expectativas.' },
+    { t: 'Se conocen', i: '🤝', x: 'Coordinamos un encuentro con el animal.' },
+    { t: 'Se va a casa', i: '🏠', x: 'Firmamos el compromiso y te acompañamos después.' }
+  ];
+  var camino = d.getElementById('camino'), nodos = d.querySelectorAll('.nodo'),
+      icono = d.getElementById('panel-icono'), prev = d.getElementById('anterior'), next = d.getElementById('siguiente'),
+      paso = 0;
+  function irPaso(n) {
+    paso = Math.max(0, Math.min(pasosInfo.length - 1, n));
+    camino.style.setProperty('--p', (paso / (pasosInfo.length - 1) * 100) + '%');
+    nodos.forEach(function (nodo, k) {
+      nodo.classList.toggle('hecho', k < paso);
+      if (k === paso) nodo.setAttribute('aria-current', 'step'); else nodo.removeAttribute('aria-current');
+      nodo.querySelector('.nodo__num').textContent = k < paso ? '✓' : k + 1;
+    });
+    var info = pasosInfo[paso];
+    icono.textContent = info.i;
+    d.getElementById('panel-paso').textContent = 'Paso ' + (paso + 1) + ' de ' + pasosInfo.length;
+    d.getElementById('panel-titulo').textContent = info.t;
+    d.getElementById('panel-texto').textContent = info.x;
+    prev.disabled = paso === 0;
+    next.textContent = paso === pasosInfo.length - 1 ? 'Escribinos ahora' : 'Siguiente';
+    icono.classList.remove('pop'); void icono.offsetWidth; icono.classList.add('pop');
+  }
+  nodos.forEach(function (nodo) { nodo.addEventListener('click', function () { irPaso(+nodo.getAttribute('data-i')); }); });
+  prev.addEventListener('click', function () { irPaso(paso - 1); });
+  next.addEventListener('click', function () {
+    if (paso === pasosInfo.length - 1) { window.location.hash = '#postulacion'; } else { irPaso(paso + 1); }
+  });
+  irPaso(0);
+
+  /* Contadores: se animan una sola vez cuando aparecen en pantalla */
+  var nums = d.querySelectorAll('[data-contar]');
+  function fmt(n, dec, pre, suf) {
+    return pre + n.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false }) + suf;
+  }
+  function animar(el) {
+    var fin = parseFloat(el.getAttribute('data-contar')), dec = +el.getAttribute('data-decimales') || 0,
+        pre = el.getAttribute('data-prefijo') || '', suf = el.getAttribute('data-sufijo') || '', t0 = null, dur = 1400;
+    function paso(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(fin * e, dec, pre, suf);
+      if (p < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+  if (!reducir && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) { if (it.isIntersecting) { animar(it.target); io.unobserve(it.target); } });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { io.observe(n); });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var d = document;
+
+  /* ======== Calculadora de impacto ======== */
+  var rango = d.getElementById('imp-rango'), chips = d.querySelectorAll('[data-monto]');
+  function miles(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function dec(n) { return n.toFixed(1).replace('.', ','); }
+  function calcular() {
+    var v = +rango.value;
+    d.getElementById('imp-monto').textContent = '$' + miles(v);
+    rango.setAttribute('aria-valuetext', '$' + miles(v));
+    rango.style.setProperty('--pct', ((v - rango.min) / (rango.max - rango.min) * 100) + '%');
+    /* perro mediano: $150.000 por mes = $5.000 por día */
+    var dias = v / 5000;
+    var n = dias >= 10 ? String(Math.round(dias)) : dec(dias).replace(/,0$/, '');
+    d.getElementById('imp-dias').textContent = n + (n === '1' ? ' día' : ' días');
+    d.getElementById('imp-comida').textContent = dec(v / 500000 * 100) + ' %';
+    var pDeuda = v / 4500000 * 100;
+    d.getElementById('imp-deuda').textContent = dec(pDeuda) + ' %';
+    d.getElementById('imp-barra').style.setProperty('--w', Math.max(pDeuda, 1.5) + '%');
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', +c.getAttribute('data-monto') === v ? 'true' : 'false'); });
+  }
+  rango.addEventListener('input', calcular);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { rango.value = c.getAttribute('data-monto'); calcular(); });
+  });
+  calcular();
+
+  /* ======== Test: qué mascota va con vos ======== */
+  var animales = {
+    Toto:  { e: '🐶', a: 'o', tag: 'Cachorro', bg: 'var(--color-secundario)', f: 'fotos/toto.jpg',  d: '3 meses, juguetón y sociable. Convive bien con otros perros.' },
+    Bruno: { e: '🐕', a: 'o', tag: 'Joven',    bg: 'var(--color-accion)',     f: 'fotos/bruno.jpg', d: '1 año, enérgico y fiel. Ideal para una familia que salga a caminar.' },
+    Mora:  { e: '🐕', a: 'a', tag: 'Adulta',   bg: 'var(--color-primario)',   f: 'fotos/mora.jpg',  d: '3 años, buena con chicos. Camina bien con correa.' },
+    Luna:  { e: '🐱', a: 'a', tag: 'Gatita',   bg: 'var(--color-gatito)',                 f: 'fotos/luna.jpg',  d: '4 meses, tranquila y cariñosa. Ya come sola y usa el arenero.' },
+    Nala:  { e: '😺', a: 'a', tag: 'Gatita',   bg: 'var(--color-primario)',   f: 'fotos/nala.jpg',  d: '6 meses, juguetona y veloz. Le encantan las cajas de cartón.' },
+    Simón: { e: '🐈', a: 'o', tag: 'Adulto',   bg: 'var(--color-secundario)', f: 'fotos/simon.jpg', d: '2 años, curioso y mimoso. Se lleva bien con otros gatos.' }
+  };
+  var preguntas = [
+    { q: '¿Dónde vivís?', o: [
+      { t: 'En un departamento', p: { Luna: 2, Simón: 2, Nala: 1, Mora: 1 } },
+      { t: 'En una casa con patio', p: { Bruno: 2, Toto: 2, Mora: 1, Nala: 1 } }
+    ]},
+    { q: '¿Cuánto tiempo tenés para salir a pasear?', o: [
+      { t: 'Mucho: me encantan las caminatas largas', p: { Bruno: 3, Mora: 1 } },
+      { t: 'Un ratito todos los días', p: { Mora: 2, Toto: 1 } },
+      { t: 'Poco o nada', p: { Luna: 2, Nala: 2, Simón: 2 } }
+    ]},
+    { q: '¿Con quién convivirían?', o: [
+      { t: 'Con chicos', p: { Mora: 3, Simón: 1, Luna: 1 } },
+      { t: 'Con otros perros', p: { Toto: 3, Bruno: 1 } },
+      { t: 'Con otros gatos', p: { Simón: 3, Nala: 1, Luna: 1 } },
+      { t: 'Con nadie más', p: { Bruno: 1, Nala: 1 } }
+    ]},
+    { q: '¿Qué energía buscás?', o: [
+      { t: 'Tranquila, de mimos y siesta', p: { Luna: 2, Simón: 2, Mora: 1 } },
+      { t: 'Juguetona, que no pare', p: { Nala: 2, Toto: 2, Bruno: 2 } }
+    ]}
+  ];
+  var caja = d.getElementById('match-caja'), idx = 0, resp = [];
+
+  function el(tag, cls, txt) {
+    var x = d.createElement(tag);
+    if (cls) x.className = cls;
+    if (txt != null) x.textContent = txt;
+    return x;
+  }
+  function pregunta(enfocar) {
+    caja.textContent = '';
+    var p = preguntas[idx];
+    caja.appendChild(el('p', 'match__progreso', 'Pregunta ' + (idx + 1) + ' de ' + preguntas.length));
+    var h = el('h3', 'match__pregunta', p.q);
+    h.tabIndex = -1;
+    caja.appendChild(h);
+    var lista = el('div', 'match__opciones');
+    p.o.forEach(function (op, k) {
+      var b = el('button', 'opcion', op.t);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', resp[idx] === k ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        resp[idx] = k;
+        if (idx < preguntas.length - 1) { idx++; pregunta(true); } else { resultado(); }
+      });
+      lista.appendChild(b);
+    });
+    caja.appendChild(lista);
+    if (idx > 0) {
+      var acc = el('div', 'match__acciones');
+      var v = el('button', 'boton boton--secundario', 'Volver');
+      v.type = 'button';
+      v.addEventListener('click', function () { idx--; pregunta(true); });
+      acc.appendChild(v);
+      caja.appendChild(acc);
+    }
+    if (enfocar) h.focus();
+  }
+  function resultado() {
+    var pts = {};
+    Object.keys(animales).forEach(function (n) { pts[n] = 0; });
+    resp.forEach(function (k, i) {
+      var p = preguntas[i].o[k].p;
+      Object.keys(p).forEach(function (n) { pts[n] += p[n]; });
+    });
+    var top = Object.keys(pts).sort(function (a, b) { return pts[b] - pts[a]; }).slice(0, 2);
+    caja.textContent = '';
+    var h = el('h3', 'match__pregunta', 'Estos animales encajan con vos');
+    h.tabIndex = -1;
+    caja.appendChild(h);
+    var grid = el('div', 'match__resultados');
+    top.forEach(function (n) {
+      var a = animales[n];
+      var t = el('article', 'tarjeta-animal');
+      var im = el('div', 'imagen--animal', a.e);
+      im.style.background = a.bg;
+      var img = d.createElement('img');
+      img.src = a.f; img.alt = 'Foto de ' + n; img.loading = 'lazy';
+      img.onerror = function () { img.remove(); };
+      im.appendChild(img);
+      t.appendChild(im);
+      t.appendChild(el('span', 'etiqueta ' + (a.tag === 'Cachorro' ? 'etiqueta--cachorro' : a.tag === 'Gatita' ? 'etiqueta--gatito' : a.tag === 'Joven' ? 'etiqueta--joven' : 'etiqueta--adulto'), a.tag));
+      t.appendChild(el('h3', 'tarjeta-animal__nombre', n));
+      t.appendChild(el('p', null, a.d));
+      var l = el('a', 'boton boton--accion', 'Quiero conocer' + (a.a === 'a' ? 'la' : 'lo'));
+      l.href = '#postulacion';
+      l.setAttribute('data-animal', n);
+      t.appendChild(l);
+      grid.appendChild(t);
+    });
+    caja.appendChild(grid);
+    var acc = el('div', 'match__acciones');
+    var otra = el('button', 'boton boton--secundario', 'Repetir el test');
+    otra.type = 'button';
+    otra.addEventListener('click', function () { idx = 0; resp = []; pregunta(true); });
+    acc.appendChild(otra);
+    caja.appendChild(acc);
+    h.focus();
+  }
+  pregunta(false);
+})();
+</script>
+</body>
+</html>
